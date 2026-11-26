@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Notes — Hybrid AI (on-device + cloud)</title>
+<meta name="description" content="A notes app whose AI runs on your device with Gemini Nano when it can, and falls back to cloud Gemini when it can't — powered by Firebase AI Logic hybrid inference.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h1>Smart Notes</h1>
+      <p class="tagline">Hybrid AI notes — on-device first, cloud when needed</p>
+    </div>
+  </div>
+  <div class="engine" id="engineStatus" title="On-device model status in this browser">
+    <span class="dot dot-wait"></span><span id="engineText">Checking on-device AI…</span>
+  </div>
+</header>
+
+<div id="setupBanner" class="banner hidden">
+  <strong>Setup needed:</strong> this copy is not connected to a Firebase project yet, so the AI
+  features are not active. Add your free Firebase config in <code>firebase-config.js</code>
+  (steps are in the README) and reload.
+</div>
+
+<main class="layout">
+  <aside class="sidebar">
+    <button id="newNoteBtn" class="btn btn-primary">＋ New note</button>
+    <div id="noteList" class="note-list"></div>
+    <div class="side-foot">
+      <label class="mode-label" for="modeSelect">AI engine mode</label>
+      <select id="modeSelect">
+        <option value="PREFER_ON_DEVICE" selected>Hybrid — device first, cloud fallback</option>
+        <option value="ONLY_ON_DEVICE">On-device only (private, offline)</option>
+        <option value="ONLY_IN_CLOUD">Cloud only (most capable)</option>
+      </select>
+      <p class="hint">Hybrid mode uses Gemini Nano on this device when Chrome offers it,
+      and automatically falls back to cloud Gemini. Every answer shows which engine answered.</p>
+    </div>
+  </aside>
+
+  <section class="editor-pane">
+    <input id="noteTitle" class="title-input" type="text" placeholder="Note title">
+    <textarea id="noteBody" class="body-input" placeholder="Write or paste your note here… meeting notes, a long email, study material, anything."></textarea>
+    <div class="editor-actions">
+      <button id="saveBtn" class="btn">Save</button>
+      <button id="deleteBtn" class="btn btn-danger">Delete</button>
+      <span id="saveState" class="save-state"></span>
+    </div>
+
+    <div class="ai-bar">
+      <button class="btn btn-ai" data-action="summarize">✦ Summarize</button>
+      <button class="btn btn-ai" data-action="actions">☑ Action items</button>
+      <button class="btn btn-ai" data-action="rewrite">✎ Rewrite clearly</button>
+    </div>
+    <div class="ask-row">
+      <input id="askInput" type="text" placeholder="Ask anything about this note… e.g. What did we decide about the budget?">
+      <button id="askBtn" class="btn btn-ai">Ask ✦</button>
+    </div>
+
+    <div id="resultCard" class="result-card hidden">
+      <div class="result-head">
+        <span id="resultBadge" class="badge">—</span>
+        <span id="resultMeta" class="result-meta"></span>
+      </div>
+      <div id="resultBody" class="result-body"></div>
+    </div>
+    <div id="errorBox" class="error-box hidden"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  Built with <strong>Firebase AI Logic</strong> hybrid inference — Gemini Nano on-device via the Chrome Prompt API,
+  cloud Gemini as fallback. Notes are stored only in your browser (localStorage); in on-device mode your text never leaves the device.
+</footer>
+
+<script type="importmap">
+{
+  "imports": {
+    "firebase/app": "./vendor/firebase-app.js",
+    "firebase/ai": "./vendor/firebase-ai.js"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
