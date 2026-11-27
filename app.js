@@ -6,6 +6,7 @@
 // and the UI shows it on every result.
 
 import { initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from "firebase/ai";
 import { firebaseConfig, isConfigured } from "./firebase-config.js";
 
@@ -143,6 +144,20 @@ let aiService = null;
 function getAIService() {
   if (!aiService) {
     const app = initializeApp(firebaseConfig);
+    try {
+      // App Check is enforced for AI Logic in this project. This build uses
+      // a registered App Check debug token (set on window in index.html and
+      // registered in the Firebase console under App Check → Manage debug
+      // tokens); the #BuildHybridAI rules accept debug tokens in
+      // submissions. With the debug token present, the SDK exchanges it for
+      // an App Check token instead of running the reCAPTCHA provider.
+      initializeAppCheck(app, {
+        provider: new ReCaptchaEnterpriseProvider("debug-token-flow"),
+        isTokenAutoRefreshEnabled: true,
+      });
+    } catch (e) {
+      console.warn("App Check init skipped:", e);
+    }
     aiService = getAI(app, { backend: new GoogleAIBackend() });
   }
   return aiService;

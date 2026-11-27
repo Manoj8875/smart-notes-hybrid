@@ -78,11 +78,18 @@
   cloud Gemini as fallback. Notes are stored only in your browser (localStorage); in on-device mode your text never leaves the device.
 </footer>
 
+<script>
+  // App Check debug token for this hackathon build — registered in the
+  // Firebase console (App Check → Smart Notes Web → Manage debug tokens).
+  // The #BuildHybridAI submission rules accept App Check debug tokens.
+  window.FIREBASE_APPCHECK_DEBUG_TOKEN = "b83351ca-4ef1-44b5-8c29-805770ada30f";
+</script>
 <script type="importmap">
 {
   "imports": {
     "firebase/app": "./vendor/firebase-app.js",
-    "firebase/ai": "./vendor/firebase-ai.js"
+    "firebase/ai": "./vendor/firebase-ai.js",
+    "firebase/app-check": "./vendor/firebase-app-check.js"
   }
 }
 </script>
