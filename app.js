@@ -197,7 +197,11 @@ async function runAI(action, question) {
   const t0 = performance.now();
   try {
     // Per the Firebase AI Logic docs, create the model after a user interaction.
-    const model = getGenerativeModel(getAIService(), { mode });
+    // Cloud model pinned explicitly: the SDK's old default
+    // (gemini-2.0-flash-lite) was retired by Google — the API now
+    // recommends gemini-3.5-flash-lite. On-device requests ignore this
+    // and use Gemini Nano via the Chrome Prompt API.
+    const model = getGenerativeModel(getAIService(), { model: "gemini-3.5-flash-lite", mode });
     const prompt = PROMPTS[action](note, question);
     const result = await model.generateContent(prompt);
     const secs = ((performance.now() - t0) / 1000).toFixed(1);
