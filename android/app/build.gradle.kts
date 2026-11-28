@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.manoj.smartnotes"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.manoj.smartnotes"
