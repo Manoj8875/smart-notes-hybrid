@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Indigo rounded-square background with a white spark, matching the web app's logo. -->
+    <path
+        android:fillColor="#4F46E5"
+        android:pathData="M8,0h32a8,8 0 0 1 8,8v32a8,8 0 0 1 -8,8H8a8,8 0 0 1 -8,-8V8a8,8 0 0 1 8,-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,7 L28.5,19.5 L41,24 L28.5,28.5 L24,41 L19.5,28.5 L7,24 L19.5,19.5 Z" />
+</vector>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "152994183637",
+    "project_id": "smart-notes-hybrid-f7c76",
+    "storage_bucket": "smart-notes-hybrid-f7c76.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:152994183637:android:821423e08ba0b74b96a55c",
+        "android_client_info": {
+          "package_name": "com.manoj.smartnotes"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWsL_aGAaBueDhgKly8vTmFPysHI6IgNs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

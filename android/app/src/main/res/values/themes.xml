@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Plain platform theme: all real styling is done in Jetpack Compose (Material 3). -->
+    <style name="Theme.SmartNotes" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#312E81</item>
+        <item name="android:navigationBarColor">#F6F7FB</item>
+    </style>
+</resources>
