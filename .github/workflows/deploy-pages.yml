@@ -1,0 +1,66 @@
+name: Deploy website
+
+# GitHub Pages deploys this repo's files directly, so the live site was serving
+# the placeholder firebase-config.js / index.html after the key rotation.
+# This workflow injects the real values from repo secrets AT DEPLOY TIME ONLY —
+# no real key is ever committed to the repo.
+# Requires repo secrets (create BEFORE pushing this file):
+#   FIREBASE_WEB_API_KEY  — the new "Smart Notes Web rotated 28 Nov 2026" key
+#   APPCHECK_DEBUG_TOKEN  — the new "Smart Notes Web debug 28 Nov 2026 v2" token
+# Also requires repo Settings → Pages → Build and deployment → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inject secrets into web files
+        env:
+          FIREBASE_WEB_API_KEY: ${{ secrets.FIREBASE_WEB_API_KEY }}
+          APPCHECK_DEBUG_TOKEN: ${{ secrets.APPCHECK_DEBUG_TOKEN }}
+        run: |
+          if [ -z "$FIREBASE_WEB_API_KEY" ]; then
+            echo "::error::FIREBASE_WEB_API_KEY repo secret is not set."
+            exit 1
+          fi
+          if [ -z "$APPCHECK_DEBUG_TOKEN" ]; then
+            echo "::error::APPCHECK_DEBUG_TOKEN repo secret is not set."
+            exit 1
+          fi
+          sed -i "s|YOUR_FIREBASE_WEB_API_KEY|$FIREBASE_WEB_API_KEY|g" firebase-config.js
+          sed -i "s|YOUR_APPCHECK_DEBUG_TOKEN|$APPCHECK_DEBUG_TOKEN|g" index.html
+          if grep -q "YOUR_FIREBASE_WEB_API_KEY" firebase-config.js; then
+            echo "::error::placeholder still in firebase-config.js"
+            exit 1
+          fi
+          if grep -q "YOUR_APPCHECK_DEBUG_TOKEN" index.html; then
+            echo "::error::placeholder still in index.html"
+            exit 1
+          fi
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
