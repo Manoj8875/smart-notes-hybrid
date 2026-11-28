@@ -3,13 +3,17 @@
 // Project: smart-notes-hybrid (ID: smart-notes-hybrid-f7c76), Spark (free) plan.
 // Values copied from Firebase console → Project settings → "Smart Notes Web".
 //
-// The apiKey here is a project identifier, not a secret — Firebase web
-// config is designed to ship in client code. Access is controlled by
-// Firebase App Check and API restrictions in the console.
+// SECURITY (28 Nov 2026): the apiKey in this repo is a placeholder
+// ("YOUR_FIREBASE_WEB_API_KEY") — never commit a real key here. The real
+// key lives only in the Firebase console / deployment environment and is
+// injected at deploy time. A real key was exposed in git history before
+// this change; rotate it in Google Cloud Console (APIs & Services →
+// Credentials) and restrict it (HTTP referrers + API restrictions).
+// Access is additionally controlled by Firebase App Check.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const firebaseConfig = {
-  apiKey: "AIzaSyAmiK-4fgoJTpeQVjXWIQQYaKD_gd34TTs",
+  apiKey: "YOUR_FIREBASE_WEB_API_KEY",
   authDomain: "smart-notes-hybrid-f7c76.firebaseapp.com",
   projectId: "smart-notes-hybrid-f7c76",
   storageBucket: "smart-notes-hybrid-f7c76.firebasestorage.app",

@@ -1,0 +1,17 @@
+# Secrets — never commit real credentials.
+#
+# firebase-config.js and android/app/google-services.json are tracked with
+# placeholders only (YOUR_FIREBASE_WEB_API_KEY / YOUR_GOOGLE_API_KEY /
+# YOUR_APPCHECK_DEBUG_TOKEN). Real values come from GitHub Secrets
+# (GOOGLE_SERVICES_JSON_B64 for CI) and the Firebase console at deploy time.
+# The entries below keep local real-value copies and common secret files out
+# of git.
+.env
+.env.*
+*.keystore
+*.jks
+local.properties
+service-account*.json
+**/service-account*.json
+firebase-config.local.js
+google-services-local.json

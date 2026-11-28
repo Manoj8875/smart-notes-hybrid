@@ -82,7 +82,9 @@
   // App Check debug token for this hackathon build — registered in the
   // Firebase console (App Check → Smart Notes Web → Manage debug tokens).
   // The #BuildHybridAI submission rules accept App Check debug tokens.
-  window.FIREBASE_APPCHECK_DEBUG_TOKEN = "b83351ca-4ef1-44b5-8c29-805770ada30f";
+  // The value here is a placeholder — inject the real token at deploy time;
+  // never commit a real debug token (it bypasses App Check).
+  window.FIREBASE_APPCHECK_DEBUG_TOKEN = "YOUR_APPCHECK_DEBUG_TOKEN";
 </script>
 <script type="importmap">
 {

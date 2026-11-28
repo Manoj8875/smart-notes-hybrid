@@ -46,7 +46,9 @@ Then open http://localhost:8080.
    **Gemini Developer API** (free tier). Do **not** paste the Gemini API key into code —
    the client SDK does not need it.
 3. Project settings → **Your apps** → add a **Web app** and copy its `firebaseConfig`.
-4. Paste the values into [`firebase-config.js`](firebase-config.js).
+4. Paste the values into [`firebase-config.js`](firebase-config.js) — locally only.
+   Never commit a real API key: the repo copy keeps the placeholder
+   `YOUR_FIREBASE_WEB_API_KEY`; inject the real key at deploy time.
 5. (Production) Register the app for **App Check** in the console; debug tokens are
    accepted while developing.
 
@@ -64,14 +66,18 @@ Where on-device is unavailable, hybrid mode falls back to cloud Gemini automatic
   mode is set): `getGenerativeModel(ai, { mode: InferenceMode.PREFER_ON_DEVICE })`.
   After `generateContent()`, `result.response.inferenceSource` (`ON_DEVICE` / `IN_CLOUD`)
   drives the badge.
-- [`firebase-config.js`](firebase-config.js) — project config (a project identifier,
-  not a secret; access is governed by App Check and console API restrictions).
+- [`firebase-config.js`](firebase-config.js) — project config (placeholders only —
+  real keys are injected at deploy time; access is governed by App Check and
+  console API restrictions).
 - [`index.html`](index.html) / [`styles.css`](styles.css) — UI, no framework.
 
 ## Deploy
 
 Any static host works. For Firebase Hosting: `firebase init hosting`, set the public
-directory to this folder, then `firebase deploy`.
+directory to this folder, then `firebase deploy`. Before deploying, inject the real
+API key into `firebase-config.js` and the real App Check debug token into
+`index.html` — the repo copies are placeholders, and a deploy with placeholders
+will show the setup banner instead of working AI features.
 
 ## License
 
